@@ -11,30 +11,30 @@ segment .text
         global asm_main
 asm_main:
         pusha
-        mov     eax, msg1           ; point at "Enter a number: "
-        call    print_string        ; print it
-        call    read_int            ; wait for a number -> it lands in eax
-        mov     [integer1], eax     ; keep a copy in the box
+        mov     eax, msg1
+        call    print_string
+        call    read_int
+        mov     [integer1], eax
 
-        cmp     eax, 50             ; compare the number with 50
-        jle     bad                 ; 50 or less? turn to page "bad"
-        cmp     eax, 100            ; (1) compare with the top limit
-        jge     bad                 ; (2) that number or more? turn to page "bad"
+        cmp     eax, 50
+        jle     bad
+        cmp     eax, 100
+        jge     bad
 
-        mov     ecx, eax            ; counter = the number
-again:                              ; page "again" = start of the loop
-        push    ecx                 ; keep the counter safe (print can wreck ecx)
-        mov     eax, welcome        ; (3) point at the welcome text
-        call    print_string        ; print it
-        pop     ecx                 ; get the counter back
-        dec     ecx                 ; counter = counter - 1
-        jnz     again               ; (4) not zero yet? turn back to the loop page
-        jmp     done                ; finished: skip over the error
+        mov     ecx, eax
+again:
+        push    ecx
+        mov     eax, welcome
+        call    print_string
+        pop     ecx
+        dec     ecx
+        jnz     again
+        jmp     done
 
-bad:                                ; page "bad"
-        mov     eax, error          ; (5) point at the error text
-        call    print_string        ; print it
-done:                               ; page "done": both paths end up here
+bad:
+        mov     eax, error
+        call    print_string
+done:
         popa
         mov     eax, 0
         ret
